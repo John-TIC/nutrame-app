@@ -1,12 +1,15 @@
 ion-content{
+  height: 95%;
   overflow-y: scroll;
   text-align: center;
 //   height: 600px;
 }
 
 ion-list{
-  height: 600px;
+  height: 73%; //600px;
   overflow-y: scroll;
+  background-color: var(--black); // rgb(210, 210, 136);
+  box-shadow: inset 0px 5px 0px 5px #000000; //#000000;
   // justify-content: center;
   // padding-left: 30px;
 }
@@ -14,10 +17,12 @@ ion-list{
 ion-item {
   --padding-start: 10px;
   --inner-padding-end: 5px;
+  background-color: var(--black); //rgb(210, 210, 136);
+  box-shadow: inset 0px 0px 0px 15px #000000; //#000000;
 
   justify-self: center;
-  height: 146px;
-  width: 346px;
+  height: 26%; //146px;
+  width: 98%; //346px;
   padding-bottom: 3px;
   background-color: rosybrown;
 }

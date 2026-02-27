@@ -128,6 +128,7 @@ ion-item.selected {
   background-color: var(--black);
 }
 .title-app {
+  background-color: var(--black); // rgb(210, 210, 136);
   font-weight: bold;
   font-size: xx-large;
   color:  rgb(210, 210, 136);
@@ -136,9 +137,11 @@ ion-item.selected {
   position: fixed;
   // position:initial ;
   top: 30px;
+  text-align: center;
   // left: 0;
 }
 .credits {
+  background-color: var(--black); //rgb(210, 210, 136);
   font-size: var(--sm);
   color: rgb(238, 190, 100);
   width: 100%;
@@ -146,5 +149,6 @@ ion-item.selected {
   position: fixed;
   padding-top: 20px;
   bottom: 0px;
+  text-align: center;
   // left: 0;
 }

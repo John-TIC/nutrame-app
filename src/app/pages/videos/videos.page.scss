@@ -24,13 +24,19 @@
 
 //  ***************************
 ion-content{
+  height: 95%;
   overflow-y: scroll;
   text-align: center;
+  // background-color: var(--black);
 //   height: 600px;
 }
 ion-list{
-  height: 600px;
+  height: 73%; //600px;
   overflow-y: scroll;
+  background-color: var(--black); //rgb(210, 210, 136);
+  box-shadow: inset 0px 5px 0px 2px #000000; //#000000;
+
+  // --background:  #fff;
   // justify-content: center;
   // padding-left: 30px;
 }
@@ -38,16 +44,24 @@ ion-list{
 ion-item {
   --padding-start: 10px;
   --inner-padding-end: 5px;
+  background-color: var(--black); //rgb(210, 210, 136);
+  box-shadow: inset 0px 0px 0px 15px #000000;
 
   justify-self: center;
-  height: 146px;
-  width: 346px;
+  height: 26%; //146px;
+  width: 98%; //346px;
   padding-bottom: 3px;
   background-color: rosybrown;
 }
 
 ion-thumbnail {
-  --size: 110px;
-  // width: 200;
-  // height: auto;
+  --size: 120px;
+  // width: 32%;
+  // height: 45%;
+  // box-shadow: inset 15px 15px 15px 15px red; //#000000;
 }
+
+// ion-label{
+//   background-color: var(--black); //rgb(210, 210, 136);
+//   box-shadow: inset 0px 0px 0px 15px red; //#000000;
+// }

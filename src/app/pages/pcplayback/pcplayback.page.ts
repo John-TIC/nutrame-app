@@ -30,8 +30,8 @@ export class PcplaybackPage implements OnInit {
     }
   }
 
-  returnVideos() {
-    this.router.navigate(['/videos']);
+  returnPcs() {
+    this.router.navigate(['/podcast']);
   }
 
   returnLogin() {

@@ -16,8 +16,10 @@
       <img src="../../../assets/images/Avatar_ap_1.jpg" alt="avatar-image">
     </div>
     <div class="login-data">
-      <p>*          La Profe Amelia          *</p>
-      <button class="init-button" [routerLink]="['/carousel']">Comenzamos ?</button>
+      <p>Refuerzo de aprendizaje - La Profe Amelia</p>
+      <!-- <button class="init-button" [routerLink]="['/carousel']">Comenzamos ?</button> -->
+      <button class="init-button1" (click)="gotoCarousel()">Comencemos</button>
+      <button class="init-button1" (click)="salirApp()">Salir</button>
       <br>
       @if (isLoading) {
         <ion-spinner name="circles"></ion-spinner>

@@ -31,10 +31,14 @@ export class PcplaybackPage implements OnInit {
   }
 
   returnPcs() {
-    this.router.navigate(['/podcast']);
+    setTimeout(() => {
+      this.router.navigate(['/podcast']);
+    }, 300);
   }
 
-  returnLogin() {
-    this.router.navigate(['/loader']);
+  returnInicio() {
+    setTimeout(() => {
+      this.router.navigate(['/loader']);
+    }, 300);
   }
 }

@@ -41,14 +41,20 @@ export class CarouselPage implements OnInit {
   }
 
   gotoDocDishes() {
-    this.router.navigate(['/docdishes']);
+    setTimeout(() => {
+      this.router.navigate(['/docdishes']);
+    }, 300);
   }
 
   gotoVideos() {
-    this.router.navigate(['/videos']);
+    setTimeout(() => {
+      this.router.navigate(['/videos']);
+    }, 300);
   }
 
   gotoPostCasts() {
-    this.router.navigate(['/podcast']);
+    setTimeout(() => {
+      this.router.navigate(['/podcast']);
+    }, 300);
   }
 }

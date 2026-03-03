@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { App } from '@capacitor/app'; // Importación necesaria
+import { Platform } from '@ionic/angular'; // Para verificar si es Android
+
 @Component({
   selector: 'app-loader',
   templateUrl: './loader.page.html',
@@ -10,7 +13,7 @@ import { Router } from '@angular/router';
 export class LoaderPage implements OnInit {
 
   isLoading: boolean = true;
-  constructor(private router: Router) { }
+  constructor(private router: Router, private platform: Platform) { }
 
   ngOnInit() {
     this.isLoading = true;
@@ -20,7 +23,18 @@ export class LoaderPage implements OnInit {
 
   }
   gotoCarousel() {
-    this.router.navigate(['/carousel']);
+    setTimeout(() => {
+      this.router.navigate(['/carousel']);
+    }, 300);
+    // this.router.navigate(['/carousel']);
   }
 
+    async salirApp() {
+    // Solo permitir salir si es Android
+    if (this.platform.is('android')) {
+      await App.exitApp();
+    } else {
+      console.log('La funcionalidad de salir está diseñada para Android.');
+    }
+  }
 }

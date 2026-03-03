@@ -68,12 +68,16 @@ export class DocdishesPage implements OnInit {
     this.open10 = false;
   }
 
-  returnInicio() {
-    this.router.navigate(['/carousel']);
+    returnCarousel() {
+    setTimeout(() => {
+      this.router.navigate(['/carousel']);
+    }, 300);
   }
 
-  returnLogin() {
-    this.router.navigate(['/loader']);
+  returnInicio() {
+    setTimeout(() => {
+      this.router.navigate(['/loader']);
+    }, 300);
   }
 
 }

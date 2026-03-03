@@ -33,11 +33,15 @@ export class VideoplaybackPage implements OnInit {
   }
 
   returnVideos() {
-    this.router.navigate(['/videos']);
+    setTimeout(() => {
+      this.router.navigate(['/videos']);
+    }, 300);
   }
 
-  returnLogin() {
-    this.router.navigate(['/loader']);
+  returnInicio() {
+    setTimeout(() => {
+      this.router.navigate(['/loader']);
+    }, 300);
   }
 
 }

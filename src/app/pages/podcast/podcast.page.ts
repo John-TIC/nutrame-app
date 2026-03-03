@@ -38,11 +38,15 @@ export class PodcastPage implements OnInit {
   }
 
   returnCarousel() {
-    this.router.navigate(['/carousel']);
+    setTimeout(() => {
+      this.router.navigate(['/carousel']);
+    }, 300);
   }
 
-  returnLogin() {
-    this.router.navigate(['/loader']);
+  returnInicio() {
+    setTimeout(() => {
+      this.router.navigate(['/loader']);
+    }, 300);
   }
 
   gotoVideoPB() {

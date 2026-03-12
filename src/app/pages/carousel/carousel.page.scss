@@ -1,7 +1,13 @@
 .rotonda {
   width: 100%;
   height: 100vh;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
+}
+.billboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 78%;
 }
 /// Cartelera de Platos
 .box:hover {
@@ -28,16 +34,9 @@
   filter: brightness(1);
 }
 
+
 // Smart Phones
 @media screen and (min-width: 315px) {
-  .billboard {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 78%;
-    // background-color: rgb(125, 173, 208); //rgb(186, 207, 211);
-  }
-
   .box {
     position: relative;
     width: 145px;
@@ -90,14 +89,6 @@
 
 // Tablets
 @media screen and (min-width: 768px) {
-  .billboard {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 78%;
-    // background-color: rgb(125, 173, 208); // rgb(186, 207, 211);
-  }
-
   .box {
     position: relative;
     width: 250px;
@@ -150,18 +141,10 @@
 
 /// Portátiles, Escritorio
 @media screen and (min-width: 1024px) {
-  .billboard {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 78%;
-    // background-color: rgb(125, 173, 208); // rgb(186, 207, 211);
-  }
-
   .box {
     position: relative;
-    width: 300px;
-    height: 255px;
+    width: 290px;
+    height: 250px;
     transform-style: preserve-3d;
     animation: animate 120s linear infinite;
   }
@@ -193,7 +176,7 @@
     overflow: hidden;
     transform-origin: center;
     transform-style: preserve-3d;
-    transform: rotateY(calc(var(--i) * ( 360 / var(--cantidadPlatos) ) * 1deg)) translateZ(400px);
+    transform: rotateY(calc(var(--i) * ( 360 / var(--cantidadPlatos) ) * 1deg)) translateZ(290px);
     -webkit-box-reflect: below 5px linear-gradient(transparent, transparent, #0004);
   }
 
@@ -210,4 +193,62 @@
   }
 
 }
+// Landscape
+@media screen and (orientation: landscape) and (max-height: 415px) {
+  .billboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70%;
+  }
 
+  .box {
+    position: relative;
+    width: 117px;
+    height: 131px;
+    transform-style: preserve-3d;
+    animation: animate 45s linear infinite;
+  }
+  .box span:hover {
+    width: 90px;
+    height: 112px;
+  }
+
+  @keyframes animate {
+    0% {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    50% {
+        transform: perspective(1000px) rotateY(360deg);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(0deg);
+    }
+  }
+
+  .box span
+  { //Defines each image's characteristics
+    position: fixed; //absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transform-origin: center;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(var(--i) * ( 360 / var(--cantidadPlatos) ) * 1deg)) translateZ(130px);
+    -webkit-box-reflect: below 1px linear-gradient(transparent, transparent, #0004);
+  }
+  .box span img
+  { //Controls box border properties
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.35);
+    filter: sepia(30%) brightness(0.8);
+  }
+
+}

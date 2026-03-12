@@ -28,28 +28,24 @@ ion-content{
   overflow-y: scroll;
   text-align: center;
   // background-color: var(--black);
-//   height: 600px;
+  // height: 600px;
 }
 ion-list{
-  height: 73%; //600px;
+  height: 73%;
   overflow-y: scroll;
-  background-color: var(--black); //rgb(210, 210, 136);
-  box-shadow: inset 0px 5px 0px 2px #000000; //#000000;
-
-  // --background:  #fff;
-  // justify-content: center;
-  // padding-left: 30px;
+  background-color: var(--black);
+  box-shadow: inset 0px 5px 0px 2px #000000;
 }
 
 ion-item {
   --padding-start: 10px;
   --inner-padding-end: 5px;
-  background-color: var(--black); //rgb(210, 210, 136);
+  background-color: var(--black);
   box-shadow: inset 0px 0px 0px 15px #000000;
 
   justify-self: center;
-  height: 26%; //146px;
-  width: 98%; //346px;
+  height: 26%;
+  width: 98%;
   padding-bottom: 3px;
   background-color: rosybrown;
 }
@@ -61,7 +57,23 @@ ion-thumbnail {
   // box-shadow: inset 15px 15px 15px 15px red; //#000000;
 }
 
-// ion-label{
-//   background-color: var(--black); //rgb(210, 210, 136);
-//   box-shadow: inset 0px 0px 0px 15px red; //#000000;
-// }
+@media screen and (orientation: landscape) and (max-height: 415px) {
+  ion-content {
+    height: 85%;
+    overflow-y: scroll;
+  }
+  ion-list{
+    height: 60%;
+  }
+  ion-item{
+    height: 70%;
+    width: 70%;
+  }
+  ion-label{
+    height: 70%;
+    // width: 70%;
+  }
+  ion-thumbnail {
+    --size: 130px;
+  }
+}

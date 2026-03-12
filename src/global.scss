@@ -53,27 +53,21 @@
 body {
   margin: 0px;
   font-family: 'Quicksand', sans-serif;
-  // font-family: cursive;
 }
 .grl-info {
-  // display: flex;
-  // flex-direction: column;
-  // align-items: center;
   width: 100%;
   height: 100vh;
-  background-color: var(--black);    // background-color: rgb(210, 210, 136);
+  background-color: var(--black);
   bottom: 0px;
   top: 5px;
   left: 5px;
   right: 5px;
-  // color: rgb(245, 39, 39);
   padding-left: 10px;
   padding-right: 10px;
 }
 
 .grl-info h3 {
-  color:blanchedalmond
-  // color: cyan;
+  color:blanchedalmond;
 }
 
 .init-button1 {
@@ -82,8 +76,8 @@ body {
   border: 8px solid rgb(210, 210, 136);
   border-radius: 16px;
   font-weight: bold;
-  background-color: rgb(210, 210, 136); //rgb(226, 226, 168);
-  color: var(--black); //rgb(226, 226, 168);
+  background-color: rgb(210, 210, 136);
+  color: var(--black);
   cursor: pointer;
   margin: 2px;
 
@@ -92,7 +86,6 @@ body {
 }
 
 .init-button1:active {
-  // transform: scale(1.2);
   transform: scale(1.3); /* Reduce tamaño */
   background-color: #ddd; /* Cambia color */
   box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
@@ -104,8 +97,8 @@ body {
   border: 8px solid rgb(210, 210, 136);
   border-radius: 16px;
   font-weight: bold;
-  background-color: rgb(210, 210, 136); //rgb(226, 226, 168);
-  color: var(--black); //rgb(226, 226, 168);
+  background-color: rgb(210, 210, 136);
+  color: var(--black);
   cursor:wait;
   margin: 2px;
 }
@@ -121,11 +114,10 @@ body {
 .play-button {
   width: 92px;
   height: 32px;
-  border: 6px solid rosybrown; //rgb(210, 210, 136);
+  border: 6px solid rosybrown;
   border-radius: 16px;
-  background-color: rosybrown; //rgb(210, 210, 136);
-  // color: rgb(226, 226, 168);
-  color: black; //rgb(71, 17, 157); // rgb(238, 190, 100);
+  background-color: rosybrown;
+  color: black;
   font-weight: bold;
   cursor: pointer;
   margin-right: 6px;
@@ -141,18 +133,15 @@ body {
 .login-data {
   width: 100%;
   height:17vh;
-  background-color: var(--black); //rgb(210, 210, 136);
+  background-color: var(--black);
   align-self: center;
   justify-content: center;
   text-align: center;
   font-size: var(--sm);
-  // border: 0px;
-  // margin-right: 0px;
-  // padding-right: 0px;
 }
 
 .credits {
-  background-color: var(--black); //rgb(210, 210, 136);
+  background-color: var(--black);
   font-size: var(--sm);
   color: rgb(238, 190, 100);
   width: 100%;
@@ -164,7 +153,7 @@ body {
   // left: 0;
 }
 .credits1 {
-  background-color: var(--black); //rgb(210, 210, 136);
+  background-color: var(--black);
   font-size: var(--mn);
   color: rgb(238, 190, 100);
   width: 100%;
@@ -178,32 +167,32 @@ body {
 
 
 div br{
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
 
 div ion-content {
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
 
 div ion-content h3{
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
 
 div ion-content ion-list {
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
 
 div ion-content ion-list ion-item{
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
 
 div ion-content ion-list ion-item ion-label{
-  // --background:  #fff;
-  background-color: var(--black); // rgb(210, 210, 136);
+  background-color: var(--black);
 }
       // <!-- FIN Prueba inicial insertando código de la web app -->
+
+@media screen and (orientation: landscape) and (max-height: 415px) {
+  .credits1 {
+    padding-top: 5px;
+  }
+}

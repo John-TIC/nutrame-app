@@ -29,7 +29,7 @@ export class LoaderPage implements OnInit {
     // this.router.navigate(['/carousel']);
   }
 
-    async salirApp() {
+  async salirApp() {
     // Solo permitir salir si es Android
     if (this.platform.is('android')) {
       await App.exitApp();

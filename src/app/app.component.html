@@ -26,25 +26,30 @@
     </ion-footer>
   <!-- </div> -->
 
-  <ion-split-pane contentId="main-content">
+  <ion-split-pane contentId="main-content" >
     <ion-menu contentId="main-content" type="overlay">
       <ion-content>
         <ion-list id="inbox-list">
+          <br>
+          <br>
+          <br>
           <ion-list-header>Nutri-Tips</ion-list-header>
-          <ion-note>App - Ensamblaje de Dietas - Apoyo Académico</ion-note>
-          <ion-note>laprofe&#64;job_co.com</ion-note>
+          <ion-note>App - Apoyo Académico en Ensamblaje de Dietas</ion-note>
+          <!-- <ion-note>laprofe&#64;job_co.com</ion-note> -->
 
-          @for (p of appPages; track p; let i = $index) {
+          <!-- @for (p of appPages; track p; let i = $index) {
             <ion-menu-toggle auto-hide="false">
               <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
                 <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
                 <ion-label>{{ p.title }}</ion-label>
               </ion-item>
             </ion-menu-toggle>
-          }
+          } -->
         </ion-list>
+        <ion-note>JobTec - 2026 - Proyecto Académico / Derechos reservados</ion-note>
+        <ion-icon name="power-outline" size="large" color="primary" (click)="salirApp()"></ion-icon>
 
-        <ion-list id="labels-list">
+        <!-- <ion-list id="labels-list">
           <ion-list-header>Labels</ion-list-header>
 
           @for (label of labels; track label) {
@@ -53,7 +58,7 @@
               <ion-label>{{ label }}</ion-label>
             </ion-item>
           }
-        </ion-list>
+        </ion-list> -->
       </ion-content>
     </ion-menu>
     <ion-router-outlet id="main-content"></ion-router-outlet>

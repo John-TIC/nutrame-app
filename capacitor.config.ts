@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
+  appId: 'com.jobtec.nutramovil', //'io.ionic.starter',
   appName: 'nutra_movil',
   webDir: 'www'
 };

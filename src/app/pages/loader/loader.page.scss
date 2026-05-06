@@ -34,19 +34,19 @@
   height: 180px;
   align-items: center;
 }
-.login-data p:first-child {
-  justify-content: center;
-  width: 100%;
-  border-top: 1px solid var(--very-light-pink);
-  border-bottom: 1px solid var(--very-light-pink);
-  // color: cyan;
-  color:blanchedalmond
-}
-.login-data p:last-child {
-  bottom: 10px;
-  font-size: var(--sm);
-  color: var(--black);
-}
+// .login-data p:first-child {
+//   justify-content: center;
+//   width: 100%;
+//   border-top: 1px solid var(--very-light-pink);
+//   border-bottom: 1px solid var(--very-light-pink);
+//   // color: cyan;
+//   color:blanchedalmond
+// }
+// .login-data p:last-child {
+//   bottom: 10px;
+//   font-size: var(--sm);
+//   color: var(--black);
+// }
 @media (max-width:640px) {
   .imagen-reducida img:nth-child(1) {
     display: flex;

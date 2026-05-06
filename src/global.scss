@@ -38,6 +38,7 @@
 
       // <!-- Prueba inicial insertando código de la web app -->
 :root {
+  // --ion-dynamic-font: initial;
   --white: #FFFFFF;
   --black: #000000;
   --very-light-pink: #C7C7C7;
@@ -45,8 +46,9 @@
   --hospital-green: #ACD9B2;
   --mn: 10px;
   --sm: 14px;
-  --md: 16px;
+  --md: 1rem; // 16px;
   --lg: 18px;
+  --xlg: 1.8rem; //30px;
   --vidh1: 190;
   --vidw1: 380;
 }
@@ -71,10 +73,11 @@ body {
 }
 
 .init-button1 {
-  width: 120px;
-  height: 32px;
+  width: 7.5rem; //120px;
+  height: 2rem; //32px;
   border: 8px solid rgb(210, 210, 136);
   border-radius: 16px;
+  font-size: var(--sm);
   font-weight: bold;
   background-color: rgb(210, 210, 136);
   color: var(--black);
@@ -83,6 +86,7 @@ body {
 
   transition: transform 0.05s ease-in-out;
   animation-duration: 1s;
+  white-space: nowrap;
 }
 
 .init-button1:active {
@@ -92,8 +96,8 @@ body {
 }
 
 .init-button {
-  width: 120px;
-  height: 32px;
+  width: 7.5rem; //120px;
+  height: 2rem; //32px;
   border: 8px solid rgb(210, 210, 136);
   border-radius: 16px;
   font-weight: bold;
@@ -112,15 +116,24 @@ body {
 }
 
 .play-button {
-  width: 92px;
-  height: 32px;
-  border: 6px solid rosybrown;
+  width: 5.75rem;//92px;
+  height: 2rem; //32px;
+  border: 6px solid rgb(195, 7, 7); // rosybrown;
   border-radius: 16px;
-  background-color: rosybrown;
-  color: black;
+  background-color: rgb(195, 7, 7);
+  color: white;//black;
   font-weight: bold;
   cursor: pointer;
   margin-right: 6px;
+
+  transition: transform 0.85s ease-in-out;
+  animation-duration: 5s;
+}
+
+.play-button:active {
+  transform: scale(1.3); /* Reduce tamaño */
+  background-color: #ddd; /* Cambia color */
+  box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
 }
 
 .mis-videos {
@@ -130,6 +143,7 @@ body {
   // height: 80%;
   border: 1px solid #000;
 }
+
 .login-data {
   width: 100%;
   height:17vh;
@@ -138,6 +152,35 @@ body {
   justify-content: center;
   text-align: center;
   font-size: var(--sm);
+}
+
+.login-data p:first-child {
+  justify-content: center;
+  width: 100%;
+  border-top: 1px solid var(--very-light-pink);
+  border-bottom: 1px solid var(--very-light-pink);
+  // color: cyan;
+  color:blanchedalmond;
+  white-space: nowrap;
+}
+
+.cap-page {
+  white-space: nowrap;
+}
+
+.title-app {
+  background-color: var(--black);
+  font-weight: bold;
+  // font-size: var(--xlg);
+  font-size: clamp(30px, 30px, 30px);
+  color:  rgb(210, 210, 136);
+  width: 100%;
+  height: 50px;
+  position: relative;
+  top: 39px;
+  text-align: center;
+  white-space: nowrap;
+  // left: 0;
 }
 
 .credits {
@@ -162,6 +205,7 @@ body {
   padding-top: 20px;
   bottom: 0px;
   text-align: center;
+  white-space: nowrap;
   // left: 0;
 }
 
@@ -191,8 +235,41 @@ div ion-content ion-list ion-item ion-label{
 }
       // <!-- FIN Prueba inicial insertando código de la web app -->
 
-@media screen and (orientation: landscape) and (max-height: 415px) {
+@media screen and (max-width:640px) {
+  .title-app {
+    font-size: var(--xlg);
+  }
   .credits1 {
-    padding-top: 5px;
+    font-size: var(--mn);
+  }
+
+  ion-content {
+    height: 85%;
+    overflow-y: scroll;
+  }
+  ion-list{
+    height: 60%;
+  }
+  ion-item{
+    height: 70%;
+    width: 70%;
+  }
+  ion-label{
+    height: 8.125em; //80%;
+    // width: 70%;
+  }
+  ion-thumbnail {
+    --size: 8.125em; //130px;
+  }
+
+}
+
+@media screen and (orientation: landscape) and (max-height: 415px) {
+  .title-app {
+    font-size: var(--xlg);
+  }
+  .credits1 {
+    // padding-top: 5px;
+    font-size: var(--mn);
   }
 }

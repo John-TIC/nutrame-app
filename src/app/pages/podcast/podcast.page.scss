@@ -32,24 +32,3 @@ ion-thumbnail {
   // width: 200;
   // height: auto;
 }
-
-@media screen and (orientation: landscape) and (max-height: 415px) {
-  ion-content {
-    height: 85%;
-    overflow-y: scroll;
-  }
-  ion-list{
-    height: 60%;
-  }
-  ion-item{
-    height: 70%;
-    width: 70%;
-  }
-  ion-label{
-    height: 70%;
-    // width: 70%;
-  }
-  ion-thumbnail {
-    --size: 130px;
-  }
-}

@@ -56,24 +56,3 @@ ion-thumbnail {
   // height: 45%;
   // box-shadow: inset 15px 15px 15px 15px red; //#000000;
 }
-
-@media screen and (orientation: landscape) and (max-height: 415px) {
-  ion-content {
-    height: 85%;
-    overflow-y: scroll;
-  }
-  ion-list{
-    height: 60%;
-  }
-  ion-item{
-    height: 70%;
-    width: 70%;
-  }
-  ion-label{
-    height: 70%;
-    // width: 70%;
-  }
-  ion-thumbnail {
-    --size: 130px;
-  }
-}

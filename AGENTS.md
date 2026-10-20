@@ -16,10 +16,10 @@ Actua como un programador Senior experimentado creando y modificando un proyecto
 - `@workspace /doc` → Documenta todo el proyecto.
 
 ## Estructura del proyecto
-- `styles.css` - modo oscuro, responsive con variables CSS en `:root` 
+- `global.scss` - modo oscuro, responsive con variables CSS en `:root` 
 [/ - `/spec` - documentación para spec driven development /]: #
 - `AGENTS.md` - este archivo: guía operativa del proyecto.
-- `refactor/ia-20260727` - rama de trabajo
+- `refactor/ia-20260727` - rama de trabajo para modificar presentación videos.
 
 ## Arquitectura
 - Para todo lo nuevo que se cree o escriba contrúyelo utilizando las practicas "SOLID"

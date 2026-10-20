@@ -1,0 +1,51 @@
+.info-button {
+  width: 7.75rem; //124px;
+  height: 2.75rem; //44px;
+  // border: 2px solid rgb(210, 210, 136);
+  border-radius: 6px;
+  // margin-right: 8px;
+  // font-weight: bold;
+  font-size: var(--md);
+  background-color: rgb(187, 167, 243);
+  color: var(--black);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.info-inside {
+  width: 85vw; //65vw;
+  // height: 50vh;
+  border: 2px solid rgb(210, 210, 136);
+  border-radius: 20px;
+  background-color: rgb(136, 134, 139);
+  position: absolute;
+  top: 90px; //100px;
+  right: 0;
+}
+
+.info-inside h3 {
+  color: var(--black);;
+}
+
+// Smart Phones
+@media screen and (min-width: 315px) {
+  .info-button {
+    width: 104px;
+    height: 40px;
+    margin: 1px;
+  }
+
+  .info-inside {
+    width: 85vw;
+  }
+}
+@media screen and (orientation: landscape) and (max-height: 413px) {
+  .grl-info {
+    flex-direction: row;
+  }
+  .space-fill {
+    display: none;
+  }
+  .space-fill1 {
+    display: none;
+  }
+}

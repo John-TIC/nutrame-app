@@ -36,7 +36,9 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
 
-      // <!-- Prueba inicial insertando código de la web app -->
+/* ============================================================================
+ * 1. TOKENS, VARIABLES Y MIXINS REUTILIZABLES
+ * ============================================================================ */
 :root {
   // --ion-dynamic-font: initial;
   --white: #FFFFFF;
@@ -51,11 +53,120 @@
   --xlg: 1.8rem; //30px;
   --vidh1: 190;
   --vidw1: 380;
+
+  /* Tokens de paleta y superficies propios de la aplicación */
+  --nutra-gold: rgb(210, 210, 136);
+  --nutra-amber: rgb(238, 190, 100);
+  --nutra-cream: blanchedalmond;
+  --nutra-red: rgb(195, 7, 7);
+  --nutra-lavender: rgb(187, 167, 243);
+  --nutra-dialog-bg: rgb(136, 134, 139);
+  --nutra-rosy: rosybrown;
+  --nutra-border-subtle: rgba(255, 255, 255, 0.35);
+  --nutra-glow-cyan: rgba(19, 207, 217, 0.848);
 }
+
+@mixin nutra-init-btn-base {
+  width: 7.5rem; //120px;
+  height: 2rem; //32px;
+  border: 8px solid var(--nutra-gold);
+  border-radius: 16px;
+  font-weight: bold;
+  background-color: var(--nutra-gold);
+  color: var(--black);
+  margin: 2px;
+}
+
+@mixin nutra-credits-base($font-size) {
+  background-color: var(--black);
+  font-size: $font-size;
+  color: var(--nutra-amber);
+  width: 100%;
+  height: 6vh;
+  position: fixed;
+  padding-top: 20px;
+  bottom: 0px;
+  text-align: center;
+  // left: 0;
+}
+
+@mixin carousel-box-config($width, $height, $duration) {
+  position: relative;
+  width: $width;
+  height: $height;
+  transform-style: preserve-3d;
+  animation: carousel-billboard-rotate $duration linear infinite;
+}
+
+@mixin carousel-slide-config($position, $translateZ, $reflect-offset) {
+  position: $position;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * (360 / var(--cantidadPlatos)) * 1deg)) translateZ($translateZ);
+  -webkit-box-reflect: below $reflect-offset linear-gradient(transparent, transparent, #0004);
+}
+
+@mixin carousel-slide-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid var(--nutra-border-subtle);
+  filter: sepia(30%) brightness(0.8);
+}
+
+@mixin media-list-page($list-shadow-blur) {
+  > ion-content {
+    height: 95%;
+    overflow-y: scroll;
+    text-align: center;
+    // height: 600px;
+
+    > ion-list {
+      height: 73%;
+      overflow-y: scroll;
+      background-color: var(--black);
+      box-shadow: inset 0px 5px 0px $list-shadow-blur #000000;
+
+      > ion-item {
+        --padding-start: 10px;
+        --inner-padding-end: 5px;
+        background-color: var(--black);
+        box-shadow: inset 0px 0px 0px 15px #000000;
+        justify-self: center;
+        height: 26%;
+        width: 98%;
+        padding-bottom: 3px;
+        background-color: var(--nutra-rosy);
+
+        > ion-thumbnail {
+          --size: 120px;
+        }
+      }
+    }
+  }
+}
+
+/* ============================================================================
+ * 2. ESTILOS BASE Y TIPOGRAFÍA GLOBAL
+ * ============================================================================ */
 body {
   margin: 0px;
   font-family: 'Quicksand', sans-serif;
 }
+
+/* ============================================================================
+ * 3. COMPONENTES COMPARTIDOS Y OVERRIDES CONTROLADOS DE IONIC
+ * ============================================================================ */
+
+/* Layout y contenedores transversales */
 .grl-info {
   width: 100%;
   height: 100vh;
@@ -66,74 +177,34 @@ body {
   right: 5px;
   padding-left: 10px;
   padding-right: 10px;
+
+  h3 {
+    color: var(--nutra-cream);
+  }
 }
 
-.grl-info h3 {
-  color:blanchedalmond;
-}
-
-.init-button1 {
-  width: 7.5rem; //120px;
-  height: 2rem; //32px;
-  border: 8px solid rgb(210, 210, 136);
-  border-radius: 16px;
+.login-data {
+  width: 100%;
+  height: 17vh;
+  background-color: var(--black);
+  align-self: center;
+  justify-content: center;
+  text-align: center;
   font-size: var(--sm);
-  font-weight: bold;
-  background-color: rgb(210, 210, 136);
-  color: var(--black);
-  cursor: pointer;
-  margin: 2px;
 
-  transition: transform 0.05s ease-in-out;
-  animation-duration: 1s;
+  p:first-child {
+    justify-content: center;
+    width: 100%;
+    border-top: 1px solid var(--very-light-pink);
+    border-bottom: 1px solid var(--very-light-pink);
+    // color: cyan;
+    color: var(--nutra-cream);
+    white-space: nowrap;
+  }
+}
+
+.cap-page {
   white-space: nowrap;
-}
-
-.init-button1:active {
-  transform: scale(1.3); /* Reduce tamaño */
-  background-color: #ddd; /* Cambia color */
-  box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
-}
-
-.init-button {
-  width: 7.5rem; //120px;
-  height: 2rem; //32px;
-  border: 8px solid rgb(210, 210, 136);
-  border-radius: 16px;
-  font-weight: bold;
-  background-color: rgb(210, 210, 136);
-  color: var(--black);
-  cursor:wait;
-  margin: 2px;
-}
-
-.custom-parent {
-  color: #e0a7c3;
-}
-
-.custom-ripple {
-  color: #501ace;
-}
-
-.play-button {
-  width: 5.75rem;//92px;
-  height: 2rem; //32px;
-  border: 6px solid rgb(195, 7, 7); // rosybrown;
-  border-radius: 16px;
-  background-color: rgb(195, 7, 7);
-  color: white;//black;
-  font-weight: bold;
-  cursor: pointer;
-  margin-right: 6px;
-
-  transition: transform 0.85s ease-in-out;
-  animation-duration: 5s;
-}
-
-.play-button:active {
-  transform: scale(1.3); /* Reduce tamaño */
-  background-color: #ddd; /* Cambia color */
-  box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
 }
 
 .mis-videos {
@@ -144,36 +215,12 @@ body {
   border: 1px solid #000;
 }
 
-.login-data {
-  width: 100%;
-  height:17vh;
-  background-color: var(--black);
-  align-self: center;
-  justify-content: center;
-  text-align: center;
-  font-size: var(--sm);
-}
-
-.login-data p:first-child {
-  justify-content: center;
-  width: 100%;
-  border-top: 1px solid var(--very-light-pink);
-  border-bottom: 1px solid var(--very-light-pink);
-  // color: cyan;
-  color:blanchedalmond;
-  white-space: nowrap;
-}
-
-.cap-page {
-  white-space: nowrap;
-}
-
 .title-app {
   background-color: var(--black);
   font-weight: bold;
   // font-size: var(--xlg);
   font-size: clamp(30px, 30px, 30px);
-  color:  rgb(210, 210, 136);
+  color: var(--nutra-gold);
   width: 100%;
   height: 50px;
   position: relative;
@@ -184,61 +231,94 @@ body {
 }
 
 .credits {
-  background-color: var(--black);
-  font-size: var(--sm);
-  color: rgb(238, 190, 100);
-  width: 100%;
-  height: 6vh;
-  position: fixed;
-  padding-top: 20px;
-  bottom: 0px;
-  text-align: center;
-  // left: 0;
+  @include nutra-credits-base(var(--sm));
 }
+
 .credits1 {
-  background-color: var(--black);
-  font-size: var(--mn);
-  color: rgb(238, 190, 100);
-  width: 100%;
-  height: 6vh;
-  position: fixed;
-  padding-top: 20px;
-  bottom: 0px;
-  text-align: center;
+  @include nutra-credits-base(var(--mn));
   white-space: nowrap;
-  // left: 0;
 }
 
+/* Botones y utilidades de interacción */
+.init-button1 {
+  @include nutra-init-btn-base;
+  font-size: var(--sm);
+  cursor: pointer;
+  transition: transform 0.05s ease-in-out;
+  animation-duration: 1s;
+  white-space: nowrap;
 
-div br{
+  &:active {
+    transform: scale(1.3); /* Reduce tamaño */
+    background-color: #ddd; /* Cambia color */
+    box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
+  }
+}
+
+.init-button {
+  @include nutra-init-btn-base;
+  cursor: wait;
+}
+
+.play-button {
+  width: 5.75rem; //92px;
+  height: 2rem; //32px;
+  border: 6px solid var(--nutra-red); // rosybrown;
+  border-radius: 16px;
+  background-color: var(--nutra-red);
+  color: white; //black;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 6px;
+  transition: transform 0.85s ease-in-out;
+  animation-duration: 5s;
+
+  &:active {
+    transform: scale(1.3); /* Reduce tamaño */
+    background-color: #ddd; /* Cambia color */
+    box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2); /* Añade sombra */
+  }
+}
+
+.custom-parent {
+  color: #e0a7c3;
+}
+
+.custom-ripple {
+  color: #501ace;
+}
+
+/* Fondos globales heredados para contenedores Ionic */
+div br {
   background-color: var(--black);
 }
 
 div ion-content {
   background-color: var(--black);
+
+  h3 {
+    background-color: var(--black);
+  }
+
+  ion-list {
+    background-color: var(--black);
+
+    ion-item {
+      background-color: var(--black);
+
+      ion-label {
+        background-color: var(--black);
+      }
+    }
+  }
 }
 
-div ion-content h3{
-  background-color: var(--black);
-}
-
-div ion-content ion-list {
-  background-color: var(--black);
-}
-
-div ion-content ion-list ion-item{
-  background-color: var(--black);
-}
-
-div ion-content ion-list ion-item ion-label{
-  background-color: var(--black);
-}
-      // <!-- FIN Prueba inicial insertando código de la web app -->
-
-@media screen and (max-width:640px) {
+/* Reglas responsivas globales base */
+@media screen and (max-width: 640px) {
   .title-app {
     font-size: var(--xlg);
   }
+
   .credits1 {
     font-size: var(--mn);
   }
@@ -247,29 +327,465 @@ div ion-content ion-list ion-item ion-label{
     height: 85%;
     overflow-y: scroll;
   }
-  ion-list{
+
+  ion-list {
     height: 60%;
   }
-  ion-item{
+
+  ion-item {
     height: 70%;
     width: 70%;
   }
-  ion-label{
+
+  ion-label {
     height: 8.125em; //80%;
     // width: 70%;
   }
+
   ion-thumbnail {
     --size: 8.125em; //130px;
   }
-
 }
 
 @media screen and (orientation: landscape) and (max-height: 415px) {
   .title-app {
     font-size: var(--xlg);
   }
+
   .credits1 {
     // padding-top: 5px;
     font-size: var(--mn);
+  }
+}
+
+/* ============================================================================
+ * 4. ESTILOS ESPECÍFICOS POR COMPONENTE / PÁGINA (CON SCOPING SEGURO)
+ * ============================================================================ */
+
+/* --- app-root (AppComponent / Menú lateral) --- */
+app-root {
+  ion-menu {
+    ion-content {
+      --background: var(--ion-item-background, var(--ion-background-color, #fff));
+    }
+
+    &.md {
+      ion-content {
+        --padding-start: 8px;
+        --padding-end: 8px;
+        --padding-top: 20px;
+        --padding-bottom: 20px;
+      }
+
+      ion-list {
+        padding: 20px 0;
+
+        &#inbox-list {
+          border-bottom: 1px solid var(--ion-background-color-step-150, #d7d8da);
+
+          ion-list-header {
+            font-size: 22px;
+            font-weight: 600;
+            min-height: 20px;
+          }
+        }
+
+        &#labels-list ion-list-header {
+          font-size: 16px;
+          margin-bottom: 18px;
+          color: #757575;
+          min-height: 26px;
+        }
+      }
+
+      ion-note {
+        margin-bottom: 30px;
+      }
+
+      ion-list-header,
+      ion-note {
+        padding-left: 10px;
+      }
+
+      ion-item {
+        --padding-start: 10px;
+        --padding-end: 10px;
+        border-radius: 4px;
+
+        &.selected {
+          --background: rgba(var(--ion-color-primary-rgb), 0.14);
+
+          ion-icon {
+            color: var(--ion-color-primary);
+          }
+        }
+
+        ion-icon {
+          color: #616e7e;
+        }
+
+        ion-label {
+          font-weight: 500;
+        }
+      }
+    }
+
+    &.ios {
+      ion-content {
+        --padding-bottom: 20px;
+      }
+
+      ion-list {
+        padding: 20px 0 0 0;
+
+        &#labels-list ion-list-header {
+          margin-bottom: 8px;
+        }
+      }
+
+      ion-note {
+        line-height: 24px;
+        margin-bottom: 8px;
+      }
+
+      ion-item {
+        --padding-start: 16px;
+        --padding-end: 16px;
+        --min-height: 50px;
+
+        &.selected ion-icon {
+          color: var(--ion-color-primary);
+        }
+
+        ion-icon {
+          font-size: 24px;
+          color: #73849a;
+        }
+      }
+
+      ion-list-header,
+      ion-note {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  }
+
+  ion-note {
+    display: inline-block;
+    font-size: 16px;
+    white-space: nowrap;
+    color: var(--ion-color-medium-shade);
+  }
+
+  ion-item.selected {
+    --color: var(--ion-color-primary);
+  }
+
+  // ********** styles heritage **********
+  .main-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: var(--black);
+  }
+}
+
+/* --- app-loader (LoaderPage) --- */
+app-loader {
+  .main-container {
+    background-color: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%; //100vh;
+  }
+
+  .login-images {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    object-fit: cover;
+  }
+
+  .imagen-reducida {
+    display: flex;
+    flex-direction: column;
+    // width: 300px;
+    // height: auto;
+    align-items: center;
+
+    img:nth-child(1) {
+      display: flex;
+      width: 75%;
+      height: auto;
+      align-items: center;
+    }
+
+    img:nth-child(2) {
+      display: flex;
+      width: 12%;
+      height: 180px;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .imagen-reducida img:nth-child(1) {
+      display: flex;
+      width: 85%;
+      height: auto;
+      align-items: center;
+    }
+
+    .imagen-reducida img:nth-child(2) {
+      display: flex;
+      width: 18%;
+      height: 150px;
+      align-items: center;
+    }
+  }
+
+  @media screen and (orientation: landscape) and (max-height: 415px) {
+    .imagen-reducida img:nth-child(1) {
+      display: none;
+    }
+
+    .imagen-reducida img:nth-child(2) {
+      display: flex;
+      width: 80%;
+      height: 150px;
+      align-items: center;
+    }
+  }
+}
+
+/* --- app-carousel (CarouselPage) --- */
+@keyframes carousel-billboard-rotate {
+  0% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(360deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+}
+
+app-carousel {
+  .rotonda {
+    width: 100%;
+    height: 100vh;
+    background-color: var(--black);
+  }
+
+  .billboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 78%;
+  }
+
+  /// Cartelera de Platos
+  .box {
+    &:hover {
+      animation-play-state: paused;
+    }
+
+    span {
+      &:after {
+        // Controls the signal's color and velocity over the image
+        content: '';
+        position: absolute;
+        width: 80px;
+        height: 100%;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateX(-170px) skewX(30deg);
+        transition: 0.25s ease-in-out;
+      }
+
+      &:hover {
+        // Controls the box shadow color and effect over the image selected
+        box-shadow: 0 0 5px 1px var(--nutra-glow-cyan);
+        filter: brightness(1);
+
+        &:after {
+          // Controls the light's effect over the image selected (distance, inclination)
+          transform: translateX(380px) skewX(370deg);
+        }
+      }
+    }
+  }
+
+  // Smart Phones
+  @media screen and (min-width: 315px) {
+    .box {
+      @include carousel-box-config(145px, 170px, 45s);
+
+      span {
+        @include carousel-slide-config(fixed, 150px, 1px);
+
+        &:hover {
+          width: 170px;
+          height: 150px;
+        }
+
+        img {
+          @include carousel-slide-img;
+        }
+      }
+    }
+  }
+
+  // Tablets
+  @media screen and (min-width: 768px) {
+    .box {
+      @include carousel-box-config(250px, 200px, 105s);
+
+      span {
+        @include carousel-slide-config(fixed, 300px, 1px);
+
+        &:hover {
+          width: 275px;
+          height: 220px;
+        }
+
+        img {
+          @include carousel-slide-img;
+        }
+      }
+    }
+  }
+
+  /// Portátiles, Escritorio
+  @media screen and (min-width: 1024px) {
+    .box {
+      @include carousel-box-config(290px, 250px, 120s);
+
+      span {
+        @include carousel-slide-config(absolute, 290px, 5px);
+
+        &:hover {
+          width: 330px;
+          height: 280px;
+        }
+
+        img {
+          @include carousel-slide-img;
+        }
+      }
+    }
+  }
+
+  // Landscape
+  @media screen and (orientation: landscape) and (max-height: 415px) {
+    .billboard {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 70%;
+    }
+
+    .box {
+      @include carousel-box-config(117px, 131px, 45s);
+
+      span {
+        @include carousel-slide-config(fixed, 130px, 1px);
+
+        &:hover {
+          width: 90px;
+          height: 112px;
+        }
+
+        img {
+          @include carousel-slide-img;
+        }
+      }
+    }
+  }
+}
+
+/* --- app-docdishes (DocdishesPage) --- */
+app-docdishes {
+  .info-button {
+    width: 7.75rem; //124px;
+    height: 2.75rem; //44px;
+    border-radius: 6px;
+    font-size: var(--md);
+    font-weight: bold;
+    background-color: var(--nutra-lavender);
+    color: var(--black);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .info-inside {
+    width: 85vw; //65vw;
+    border: 2px solid var(--nutra-gold);
+    border-radius: 20px;
+    background-color: var(--nutra-dialog-bg);
+    position: absolute;
+    top: 90px; //100px;
+    right: 0;
+
+    h3 {
+      color: var(--black);
+    }
+  }
+
+  // Smart Phones
+  @media screen and (min-width: 315px) {
+    .info-button {
+      width: 104px;
+      height: 40px;
+      margin: 1px;
+    }
+
+    .info-inside {
+      width: 85vw;
+    }
+  }
+
+  @media screen and (orientation: landscape) and (max-height: 413px) {
+    .grl-info {
+      flex-direction: row;
+    }
+
+    .space-fill,
+    .space-fill1 {
+      display: none;
+    }
+  }
+}
+
+/* --- app-podcast (PodcastPage) --- */
+app-podcast {
+  .grl-info {
+    @include media-list-page(5px);
+  }
+}
+
+/* --- app-videos (VideosPage) --- */
+app-videos {
+  .video-act {
+    height: 200;
+    width: 400;
+  }
+
+  @media (max-width: 640px) {
+    .mis-videos {
+      flex-direction: column;
+    }
+  }
+
+  .grl-info {
+    @include media-list-page(2px);
   }
 }

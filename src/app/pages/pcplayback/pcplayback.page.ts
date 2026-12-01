@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-pcplayback',
   templateUrl: './pcplayback.page.html',
-  styleUrls: ['./pcplayback.page.scss'],
   standalone: false,
 })
 export class PcplaybackPage implements OnInit {

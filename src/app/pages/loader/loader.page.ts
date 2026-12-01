@@ -7,7 +7,6 @@ import { Platform } from '@ionic/angular'; // Para verificar si es Android
 @Component({
   selector: 'app-loader',
   templateUrl: './loader.page.html',
-  styleUrls: ['./loader.page.scss'],
   standalone: false,
 })
 export class LoaderPage implements OnInit {

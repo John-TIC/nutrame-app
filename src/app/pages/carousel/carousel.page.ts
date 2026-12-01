@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-carousel',
   templateUrl: './carousel.page.html',
-  styleUrls: ['./carousel.page.scss'],
   standalone: false,
 })
 export class CarouselPage implements OnInit {

@@ -4,7 +4,6 @@ import { Router, ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-videoplayback',
   templateUrl: './videoplayback.page.html',
-  styleUrls: ['./videoplayback.page.scss'],
   standalone: false,
 })
 export class VideoplaybackPage implements OnInit {

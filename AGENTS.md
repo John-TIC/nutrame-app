@@ -28,7 +28,7 @@ Actua como un programador Senior experimentado creando y modificando un proyecto
 - Cada función pública lleva JSDoc con descripción y ejemplo
 
 ## No hagas
-- No instales librerías nuevas sin avisar
+- No instales librerías nuevas sin autorización previa
 - No toques los archivos de migración existentes
 - No ejecutes git push, deja que lo haga el usuario
 
@@ -37,4 +37,4 @@ Actua como un programador Senior experimentado creando y modificando un proyecto
 - Antes de una tarea no trivial, propón un plan y espera mi OK.
 - Una tarea a la vez; al terminar dime qué cambiaste para que lo revise.
 - Si no estas seguro mínimo al 80%, pregunta. No inventes. 
-- Crea o utiliza la carpeta "Docs" para que registres documentación de cada nuevo desarrollo o cambio efectuado.
+- Crea o utiliza la carpeta "Docs" para que registres documentación de cada nuevo desarrollo o cambio efectuado; registralo con órden cronológico.

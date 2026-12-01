@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-docdishes',
   templateUrl: './docdishes.page.html',
-  styleUrls: ['./docdishes.page.scss'],
   standalone: false,
 })
 export class DocdishesPage implements OnInit {

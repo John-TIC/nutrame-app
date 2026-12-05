@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular';
 import { PodcastPageRoutingModule } from './podcast-routing.module';
 
 import { PodcastPage } from './podcast.page';
+import { YouTubePlayerModule } from '@angular/youtube-player';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    PodcastPageRoutingModule
+    PodcastPageRoutingModule,
+    YouTubePlayerModule
   ],
   declarations: [PodcastPage]
 })

@@ -1,46 +1,77 @@
-<!-- <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>videos</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content color="dark" class="nutra-media-content" [scrollY]="true">
+  <div class="nutra-media-shell">
+    <header class="nutra-media-header">
+      <h3 class="cap-page nutra-media-heading">Ayudas de memoria en Video...</h3>
+      <p class="nutra-media-subtitle">Toca una tarjeta para reproducir el video aquí</p>
+    </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">videos</ion-title>
-    </ion-toolbar>
-  </ion-header>
-</ion-content> -->
-<div class="grl-info">
-  <br>
-  <br>
-  <br>
-  <ion-content color="dark" scroll-y="true">
-    <br>
-    <h3 class="cap-page">Ayudas de memoria en Video...</h3>
+    @if (selectedVideo) {
+      <section class="nutra-sticky-player" aria-label="Reproductor de video activo">
+        <div class="nutra-player-bar">
+          <span class="nutra-player-status">Reproduciendo</span>
+          <p class="nutra-player-title">{{ selectedVideo.vtitle }}</p>
+          <button
+            type="button"
+            class="nutra-player-close ion-activatable"
+            (click)="clearSelectedVideo()"
+            aria-label="Cerrar reproductor"
+          >
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+            <ion-ripple-effect></ion-ripple-effect>
+          </button>
+        </div>
 
-    <ion-list scroll-y="true" [inset]="true">
+        <div class="nutra-player-frame">
+          <youtube-player
+            [videoId]="selectedVideo.videoUrl"
+            suggestedQuality="highres"
+            [disablePlaceholder]="true"
+            [playerVars]="playerVars"
+          ></youtube-player>
+        </div>
+      </section>
+    }
+
+    <ion-list class="nutra-media-list" lines="none">
       @for (video of videos; track video.id) {
-        <ion-item color="dark">
-          <ion-thumbnail slot="start">
-            <ion-img [src]="video.thumbnailUrl"></ion-img>
+        <ion-item
+          color="dark"
+          class="nutra-media-item"
+          [class.is-active]="isVideoSelected(video)"
+          [button]="true"
+          detail="false"
+          (click)="selectVideo(video)"
+        >
+          <ion-thumbnail slot="start" class="nutra-media-thumb">
+            <ion-img [src]="video.thumbnailUrl" [alt]="video.vtitle"></ion-img>
           </ion-thumbnail>
-          <ion-label>
-            <h3 style="font-size: 1.1em; font-weight: bold; white-space: nowrap;">{{ video.vtitle }}</h3>
-            <p style="font-size: 0.9em; color: #b0a4a4;">{{ video.description }}</p>
-            <!-- <ion-text color="primary">
-              <p style="font-size: 0.8em;">{{ video.views }} views</p>
-            </ion-text> -->
-            <button class="play-button" (click)="goToDetailsPage(video.videoUrl, video.vtitle)">Play</button>
+
+          <ion-label class="nutra-media-label">
+            <h3 class="nutra-media-title">{{ video.vtitle }}</h3>
+            <p class="nutra-media-desc">{{ video.description }}</p>
+            <div class="nutra-media-meta">
+              <span class="play-button nutra-media-play-pill">
+                <ion-icon
+                  [name]="isVideoSelected(video) ? 'volume-high-outline' : 'play'"
+                  aria-hidden="true"
+                ></ion-icon>
+                <span>{{ isVideoSelected(video) ? 'Viendo' : 'Play' }}</span>
+              </span>
+            </div>
           </ion-label>
         </ion-item>
       }
     </ion-list>
-    <!-- <br> -->
-    <div class="login-data">
-      <button class="init-button1" (click)="returnCarousel()">Retornar ?</button>
-      <button class="init-button1" (click)="returnInicio()">Inicio</button>
-    </div>
-  </ion-content>
-</div>
 
+    <nav class="login-data nutra-media-actions" aria-label="Navegación de videos">
+      <button type="button" class="init-button1 ion-activatable" (click)="returnCarousel()">
+        <span>Retornar ?</span>
+        <ion-ripple-effect></ion-ripple-effect>
+      </button>
+      <button type="button" class="init-button1 ion-activatable" (click)="returnInicio()">
+        <span>Inicio</span>
+        <ion-ripple-effect></ion-ripple-effect>
+      </button>
+    </nav>
+  </div>
+</ion-content>

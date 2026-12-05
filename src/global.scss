@@ -122,34 +122,315 @@
   filter: sepia(30%) brightness(0.8);
 }
 
-@mixin media-list-page($list-shadow-blur) {
-  > ion-content {
-    height: 95%;
-    overflow-y: scroll;
+@mixin nutra-media-page-styles {
+  display: block;
+  height: 100%;
+  background-color: var(--black);
+
+  ion-content.nutra-media-content {
+    height: 100%;
+    overflow-y: visible;
+    --background: var(--black);
+    --color: var(--nutra-cream);
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+
+  .nutra-media-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    width: 100%;
+    padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 0.875rem calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    background-color: var(--black);
+  }
+
+  .nutra-media-header {
     text-align: center;
-    // height: 600px;
+    padding: 0.25rem 0 0.75rem;
+    background-color: var(--black);
+  }
 
-    > ion-list {
-      height: 73%;
-      overflow-y: scroll;
-      background-color: var(--black);
-      box-shadow: inset 0px 5px 0px $list-shadow-blur #000000;
+  .nutra-media-heading {
+    margin: 0 0 0.35rem;
+    color: var(--nutra-cream);
+    background-color: var(--black);
+    font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: normal;
+    word-break: break-word;
+  }
 
-      > ion-item {
-        --padding-start: 10px;
-        --inner-padding-end: 5px;
-        background-color: var(--black);
-        box-shadow: inset 0px 0px 0px 15px #000000;
-        justify-self: center;
-        height: 26%;
-        width: 98%;
-        padding-bottom: 3px;
-        background-color: var(--nutra-rosy);
+  .nutra-media-subtitle {
+    margin: 0;
+    color: #b0a4a4;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
 
-        > ion-thumbnail {
-          --size: 120px;
-        }
+  /* Reproductor superior sticky 16:9 responsivo */
+  .nutra-sticky-player {
+    position: sticky;
+    top: calc(5.5rem + env(safe-area-inset-top, 0px));
+    z-index: 20;
+    background-color: var(--black);
+    padding: 0.625rem;
+    margin: 0 0 1rem;
+    border: 1px solid var(--nutra-gold);
+    border-radius: 14px;
+    box-shadow: 0 6px 12px var(--black);
+  }
+
+  .nutra-player-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .nutra-player-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--nutra-red);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+
+  .nutra-player-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: var(--nutra-cream);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nutra-player-close {
+    position: relative;
+    overflow: hidden;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--black);
+    color: var(--nutra-cream);
+    border: 1px solid var(--nutra-border-subtle);
+    border-radius: 10px;
+    font-size: 1.35rem;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:active {
+      background-color: #ddd;
+      color: var(--black);
+    }
+  }
+
+  .nutra-player-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--black);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--nutra-border-subtle);
+
+    youtube-player,
+    youtube-player > div,
+    youtube-player iframe,
+    youtube-player .youtube-player-placeholder {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+  }
+
+  /* Lista y tarjetas táctiles Mobile-First */
+  ion-list.nutra-media-list {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0.25rem 0;
+    background-color: var(--black);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  ion-item.nutra-media-item {
+    width: 100%;
+    height: auto;
+    --min-height: 5.75rem;
+    --padding-start: 0.75rem;
+    --inner-padding-end: 0.75rem;
+    --padding-top: 0.65rem;
+    --padding-bottom: 0.65rem;
+    border: 1px solid var(--nutra-border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+
+    &.is-active {
+      border: 2px solid var(--nutra-gold);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+
+    > ion-thumbnail.nutra-media-thumb {
+      --size: 5.25rem;
+      --border-radius: 8px;
+      margin: 0 0.75rem 0 0;
+      align-self: center;
+      flex-shrink: 0;
+
+      ion-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
+    }
+
+    > ion-label.nutra-media-label {
+      height: auto;
+      margin: 0;
+      min-width: 0;
+      white-space: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background-color: transparent;
+    }
+  }
+
+  .nutra-media-title {
+    margin: 0;
+    color: var(--nutra-cream);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .nutra-media-desc {
+    margin: 0;
+    color: #b0a4a4;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .nutra-media-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 0.35rem;
+  }
+
+  .nutra-media-play-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: auto;
+    min-width: 6.75rem;
+    min-height: 44px;
+    height: auto;
+    padding: 0 0.875rem;
+    border: 2px solid var(--nutra-red);
+    border-radius: 16px;
+    background-color: var(--nutra-red);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin: 0;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+
+    ion-icon {
+      font-size: 1rem;
+      color: var(--white);
+    }
+  }
+
+  ion-item.nutra-media-item.is-active .nutra-media-play-pill {
+    border-color: var(--nutra-gold);
+  }
+
+  /* Barra de acciones de navegación */
+  .nutra-media-actions {
+    width: 100%;
+    height: auto;
+    margin-top: auto;
+    padding: 1.25rem 0 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--black);
+
+    .init-button1 {
+      position: relative;
+      overflow: hidden;
+      width: auto;
+      min-width: 8.25rem;
+      min-height: 44px;
+      height: auto;
+      padding: 0.5rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0;
+      border-width: 2px;
+
+      &:active {
+        transform: scale(0.97);
+        background-color: #ddd;
+        box-shadow: 0 2px 5px rgba(235, 6, 6, 0.2);
+      }
+    }
+  }
+
+  @media screen and (min-width: 480px) {
+    ion-item.nutra-media-item > ion-thumbnail.nutra-media-thumb {
+      --size: 6rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .nutra-media-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+  }
+
+  @media screen and (orientation: landscape) and (max-height: 450px) {
+    .nutra-sticky-player {
+      position: static;
+    }
+
+    .nutra-player-frame {
+      max-width: 340px;
+      margin: 0 auto;
     }
   }
 }
@@ -767,13 +1048,13 @@ app-docdishes {
 
 /* --- app-podcast (PodcastPage) --- */
 app-podcast {
-  .grl-info {
-    @include media-list-page(5px);
-  }
+  @include nutra-media-page-styles;
 }
 
 /* --- app-videos (VideosPage) --- */
 app-videos {
+  @include nutra-media-page-styles;
+
   .video-act {
     height: 200;
     width: 400;
@@ -783,9 +1064,5 @@ app-videos {
     .mis-videos {
       flex-direction: column;
     }
-  }
-
-  .grl-info {
-    @include media-list-page(2px);
   }
 }

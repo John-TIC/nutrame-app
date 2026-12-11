@@ -60,6 +60,7 @@
   --nutra-cream: blanchedalmond;
   --nutra-red: rgb(195, 7, 7);
   --nutra-lavender: rgb(187, 167, 243);
+  --nutra-lavenderA: rgb(130, 92, 234);
   --nutra-dialog-bg: rgb(136, 134, 139);
   --nutra-rosy: rosybrown;
   --nutra-border-subtle: rgba(255, 255, 255, 0.35);
@@ -1066,7 +1067,8 @@ app-docdishes {
     min-height: 48px;
     padding: 0.25rem;
     background-color: var(--black);
-    border: 1px solid var(--nutra-border-subtle);
+    // border: 1px solid var(--nutra-border-subtle);
+    border: 1px solid var(--nutra-gold);
     border-radius: 14px;
     --background: var(--black);
     box-sizing: border-box;
@@ -1089,6 +1091,8 @@ app-docdishes {
     --padding-end: 0.35rem;
     text-transform: none;
     letter-spacing: normal;
+    border: 1px solid var(--nutra-gold);
+    // border: 1px solid var(--nutra-border-subtle);
 
     >ion-label.nutra-doc-segment-label {
       width: auto;
@@ -1236,13 +1240,15 @@ app-docdishes {
         gap: 0.35rem;
         white-space: normal;
         background-color: transparent;
+        // ==> Aquí podemos cambiar el color de fondo para el label background-color: var(--nutra-cream);
       }
     }
   }
 
   .nutra-doc-item-title {
     margin: 0;
-    color: var(--nutra-cream);
+    // color: var(--nutra-cream);
+    color: var(--nutra-lavenderA);
     font-size: 0.975rem;
     font-weight: 700;
     line-height: 1.35;
